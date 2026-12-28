@@ -1,5 +1,10 @@
 # Comprobaciones
 
+## Versión 1.6.0
+
+- 20 pruebas automatizadas (nueva: orden «Últimos escuchados») y compilación correctas.
+- Chromium a 1280 y 375 px con seis fichas simuladas a partir de datos reales: el selector abre en «Últimos escuchados», el orden es el esperado, los otros cuatro órdenes funcionan, sin desbordamiento ni errores JavaScript. Sin cambios en permisos, formularios ni base de datos.
+
 ## Versión 1.5.0
 
 - 19 pruebas automatizadas (nueva: `galleryItems`, una tarjeta por infografía visible y orden del catálogo) y compilación correctas con Node 22.

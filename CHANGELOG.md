@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 · 2026-12-28
+
+- Nuevo orden «Últimos escuchados», que pasa a ser el orden por defecto (también en la galería de infografías). Los demás órdenes siguen en el selector.
+- Las fichas no guardan fecha de escucha: se usa la fecha de alta y, para los 70 títulos importados a la vez, el número de fila del Excel. Los pendientes quedan al final.
+- Sin cambios en la base de datos.
+
 ## 1.5.0 · 2026-11-14
 
 - Nueva vista «Infografías» en la navegación (y tercer botón de vista): galería con una tarjeta por infografía, igual que las de los audiolibros, con portada de la imagen, tipo, título y autoría. Respeta la búsqueda, el orden y los filtros del catálogo. El público ve la elegida de cada libro (o todas las candidatas si no hay elegida); el administrador ve todas y la marca «Elegida».

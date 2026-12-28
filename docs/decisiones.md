@@ -1,5 +1,12 @@
 # Decisiones
 
+## 2026-12-28 · Últimos escuchados por defecto (v1.6.0)
+
+- El propietario pide que el orden por defecto sea el del último audiolibro escuchado. Sustituye al título A–Z de la v1.3.0.
+- No existe fecha de escucha. Se aproxima con `created_at` y, a igualdad (importación inicial), con `source_number` descendente. Es una aproximación de orden: no se muestra ni se guarda como fecha de escucha.
+- No se usa `updated_at`: corregir una ficha antigua la subiría al principio.
+- «Escuchando» se ordena por fecha como los escuchados; «Pendiente» va al final.
+
 ## 2026-10-25 · Esquema propio (v1.3.2)
 
 El propietario solicita y autoriza el traslado de las cinco tablas desde `public` al esquema exacto `"Audiobiblioteca"`, la adaptación y las pruebas de la aplicación y su publicación en GitHub Pages. Se trasladan también las cuatro funciones, conservando sus OID para no romper las dependencias de RLS, triggers y Storage, y se actualizan las referencias SQL de sus cuerpos. No se crean copias ni vistas de compatibilidad en `public`; las pestañas anteriores requieren recarga.

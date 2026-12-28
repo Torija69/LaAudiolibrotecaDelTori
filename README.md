@@ -2,7 +2,7 @@
 
 Catálogo personal de audiolibros con consulta pública y administración privada. Diseño Torija, variante Taller, con pequeños iconos de libros y fuentes locales Cabinet Grotesk y Satoshi.
 
-- **Versión:** 1.5.0, 14 de noviembre de 2026.
+- **Versión:** 1.6.0, 28 de diciembre de 2026.
 - **Web:** https://torija69.github.io/LaAudiolibrotecaDelTori/
 - **Patrón:** web estática con Supabase.
 - **Código público:** autorización expresa del propietario para publicar código y GitHub Pages.
@@ -10,7 +10,7 @@ Catálogo personal de audiolibros con consulta pública y administración privad
 ## Qué permite
 
 - Buscar por título, créditos y serie sin distinguir mayúsculas o tildes.
-- Filtrar por tipo, serie y estado; ordenar por Excel, título, créditos o incorporación.
+- Filtrar por tipo, serie y estado; ordenar por últimos escuchados (por defecto), título, créditos, incorporación o valoración.
 - Consultar fichas y ver las series en orden, con precuelas diferenciadas.
 - Ver la portada, el resumen, la reseña personal y la valoración de 1 a 5 estrellas de cada libro; ordenar por mejor valorados.
 - Subir, cambiar o quitar portadas desde el formulario de administración.
@@ -24,7 +24,7 @@ No reproduce ni aloja archivos de audio. No ofrece registro público, borrado de
 
 ## Datos iniciales
 
-Se importaron 70 filas del Excel del propietario. El número de fila del Excel se conserva internamente, pero desde la v1.3.0 el catálogo se ordena por título por defecto; no se deducen fechas ni una cronología de escucha.
+Se importaron 70 filas del Excel del propietario. El número de fila del Excel se conserva internamente, pero desde la v1.6.0 sirve para desempatar el orden por defecto «Últimos escuchados», que se aproxima con la fecha de alta porque las fichas no guardan fecha de escucha.
 
 Se agruparon 28 audiolibros en 9 series. Hay 31 fichas con tipo respaldado por fuentes y 39 «Sin clasificar», pendientes de revisión editorial. No se ha presentado una clasificación automática como verificada ni se han inventado créditos truncados. Los enlaces usados se muestran dentro de las fichas correspondientes.
 

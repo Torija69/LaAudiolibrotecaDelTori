@@ -6,7 +6,7 @@ import {escapeHTML as e,fold,safeURL,selectBooks,orderedSeries,validateBook,star
 const $ = s => document.querySelector(s);
 const icons = () => createIcons({icons:{BookOpen,LibraryBig,Library,LockKeyhole,Search,SlidersHorizontal,LayoutGrid,Plus,X,ArrowRight,ArrowUpRight,BookMarked,BookKey,Eye,Check,Pencil,LogOut,RefreshCw,Headphones,ChevronRight,AlertCircle,ImagePlus,Trash2,Star,Images,ChevronLeft,ArrowUp,ArrowDown,BadgeCheck,Maximize2},attrs:{'aria-hidden':'true','stroke-width':1.6}});
 const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
-const state = {books:[],genres:[],series:[],admin:false,view:'books',loading:true,filters:{q:'',genre:'',series:'',status:'',rating:'',review:'',infographic:'',sort:'title'}};
+const state = {books:[],genres:[],series:[],admin:false,view:'books',loading:true,filters:{q:'',genre:'',series:'',status:'',rating:'',review:'',infographic:'',sort:'listened'}};
 let dirty = false;
 let saving = false;
 let toastTimer;

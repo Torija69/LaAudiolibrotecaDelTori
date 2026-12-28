@@ -1,6 +1,9 @@
 export const fold = (value = '') => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 export const escapeHTML = (value = '') => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const safeURL = value => { try { const u = new URL(value); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
+// Sin fecha de escucha en las fichas: se usa la de alta y, en la importación, la fila del Excel. Los pendientes van al final.
+const byAdded = (a,b) => b.created_at.localeCompare(a.created_at) || (b.source_number || 0) - (a.source_number || 0);
+const byListened = (a,b) => (a.status === 'Pendiente') - (b.status === 'Pendiente') || byAdded(a,b);
 export function selectBooks(books, filters) {
   const q = fold(filters.q).trim();
   const result = books.filter(b =>
@@ -16,7 +19,8 @@ export function selectBooks(books, filters) {
   return result.sort((a,b) => filters.sort === 'title' ? collator.compare(a.title,b.title) :
     filters.sort === 'author' ? collator.compare(a.credits,b.credits) || collator.compare(a.title,b.title) :
     filters.sort === 'rating' ? (b.rating || 0) - (a.rating || 0) || collator.compare(a.title,b.title) :
-    filters.sort === 'recent' ? b.created_at.localeCompare(a.created_at) || (b.source_number || 0) - (a.source_number || 0) :
+    filters.sort === 'recent' ? byAdded(a,b) :
+    filters.sort === 'listened' ? byListened(a,b) :
     collator.compare(a.title,b.title));
 }
 export function orderedSeries(books) {

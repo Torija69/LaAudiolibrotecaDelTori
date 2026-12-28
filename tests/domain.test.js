@@ -63,3 +63,13 @@ test('galería: una tarjeta por infografía visible, en el orden del catálogo',
   assert.deepEqual(galleryItems(lib,{sort:'title'},true).map(x=>x.item.id),['i1','i2','j1','j2']);
   assert.deepEqual(galleryItems(lib,{q:'otra',sort:'title'}).map(x=>x.book.id),['b']);
 });
+test('v1.6.0 últimos escuchados: alta más reciente, fila del Excel en empates y pendientes al final',()=>{
+  const at='2026-10-24T10:57:03+00:00';
+  const lib=[
+    {id:'x1',title:'A',status:'Escuchado',source_number:1,created_at:at},
+    {id:'p',title:'B',status:'Pendiente',source_number:null,created_at:'2026-12-28T10:00:00+00:00'},
+    {id:'x70',title:'C',status:'Escuchado',source_number:70,created_at:at},
+    {id:'n',title:'D',status:'Escuchando',source_number:null,created_at:'2026-12-27T07:30:10+00:00'}
+  ];
+  assert.deepEqual(selectBooks(lib,{sort:'listened'}).map(b=>b.id),['n','x70','x1','p']);
+});
